@@ -1,3 +1,14 @@
+-- What it does:
+-- This query joins three tables (customers, invoices, employees) to calculate
+-- how much each customer has spent in total across all their invoices.
+-- It then uses the RANK() window function to assign each customer a spending rank,
+-- where rank 1 is the highest spending customer overall.
+--
+-- What the results mean:
+-- Each row shows a customer's full name, their country, their total amount spent,
+-- and their rank compared to every other customer. This is useful for identifying
+-- the most valuable customers in the store and seeing how spending is distributed
+-- across different countries.
 SELECT
     c.FirstName || ' ' || c.LastName      AS CustomerName,
     c.Country,
@@ -8,4 +19,5 @@ JOIN invoices  i ON c.CustomerId = i.CustomerId
 JOIN employees e ON c.SupportRepId = e.EmployeeId
 WHERE c.Country IS NOT NULL
 GROUP BY c.CustomerId, c.FirstName, c.LastName, c.Country
+
 ORDER BY SpendingRank;
